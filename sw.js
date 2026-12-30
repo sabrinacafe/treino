@@ -1,4 +1,4 @@
-const CACHE = 'treino7-v7';
+const CACHE = 'treino7-v8';
 const ASSETS = [
   './',
   './index.html',

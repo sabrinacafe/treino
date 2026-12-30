@@ -1,7 +1,7 @@
 {
   "name": "7 — Treino Híbrido",
   "short_name": "Treino 7",
-  "description": "Fichas de musculação, mobilidade e check-ins de muay thai, futebol e natação.",
+  "description": "Fichas de musculação, mobilidade e check-ins de muay thai e futebol.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
