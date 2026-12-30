@@ -397,34 +397,35 @@ nav button.on{color:var(--musc)}
   </div>
 
   <div class="card">
-    <h3>Frequência da semana</h3>
-    <p class="lede">3× é o ideal. Em semana apertada, dois dos três já cobrem o corpo todo — agora os três são full body.</p>
-    <div class="seg" id="modeSeg"><button data-m="3x">3× · A B C</button><button data-m="2x">2× · A B</button></div>
+    <h3>Sua semana</h3>
     <ul class="rules" style="margin-top:12px">
-      <li><b>3× (ideal):</b> Fullbody 1 na segunda, 2 na quarta, 3 na sexta. Os três são de corpo inteiro, então o que conta é a constância, não a ordem.</li>
-      <li><b>2×:</b> A e B. Você perde volume, mas como cada treino tem perna, puxada e empurrada, nenhum grupo fica sem estímulo na semana.</li>
-      <li><b>1× (semana caótica):</b> qualquer um dos três. Nenhum deixa um grupo de fora.</li>
-      <li><b>Nunca compense</b> juntando dois treinos no mesmo dia. Perder uma sessão custa pouco; treinar 2h30 exausta custa a terça no tatame.</li>
+      <li><b>Segunda:</b> Treino A, cerca de 60 min.</li>
+      <li><b>Terça e quinta:</b> muay thai das 18h às 20h e boxe das 20h às 21h.</li>
+      <li><b>Quarta:</b> Treino B, cerca de 60 min.</li>
+      <li><b>Sábado:</b> agilidade antes do futebol, que vai das 16h30 às 19h30.</li>
+      <li><b>Sexta e domingo:</b> sem treino pesado.</li>
     </ul>
   </div>
 
   <div class="sec">O ciclo</div>
   <div class="card">
-    <p class="lede" style="margin-bottom:9px">Semana <b id="wN" style="color:var(--white)">1</b> de 9 · <span id="wP" style="font-family:var(--disp);font-size:11px;letter-spacing:.08em">BASE</span></p>
+    <p class="lede" style="margin-bottom:9px">Semana <b id="wN" style="color:var(--white)">1</b> de 6 · <span id="wP" style="font-family:var(--disp);font-size:11px;letter-spacing:.08em">ADAPTAÇÃO</span></p>
     <div class="fl"><label>Início do programa</label><input type="date" id="start"></div>
     <ul class="rules" style="margin-top:12px">
-      <li><b>Semanas 1–4 · Base.</b> Reps na parte alta da faixa, RIR 3. Técnica antes de carga.</li>
-      <li><b>Semanas 5–8 · Intensificação.</b> Reps na parte baixa, RIR 1–2, carga sobe.</li>
-      <li><b>Semana 9 · Deload.</b> Metade das séries, 60% da carga. É onde o corpo cobra o que você construiu.</li>
+      <li><b>Semanas 1 e 2 · Adaptação.</b> 2 séries de cada exercício e agilidade reduzida.</li>
+      <li><b>Semanas 3 a 5 · Volume cheio.</b> A nórdica entra na semana 3, no lugar da mesa flexora.</li>
+      <li><b>Semana 6 · Leve.</b> 2 séries de terra, búlgaro, elevação pélvica e remada; 1 do resto.</li>
     </ul>
   </div>
 
-  <div class="sec">Progressão dupla</div>
+  <div class="sec">Regras</div>
   <div class="card"><ul class="rules">
-    <li><b>Primeiro reps, depois carga.</b> Suba as repetições dentro da faixa. Quando todas as séries baterem o topo com RIR ≥ 2, aumente o peso e volte à base.</li>
-    <li><b>Incremento:</b> +2,5 kg em superiores, +5 kg em inferiores. Sem anilha pequena, some 1 repetição por série.</li>
-    <li><b>RIR</b> é quanto sobrou no tanque. RIR 2 = você faria mais 2 com técnica limpa.</li>
-    <li><b>Repetir carga não é fracasso.</b> Muay thai na véspera, sono ruim, TPM — o gráfico é anual, não semanal.</li>
+    <li><b>Potência:</b> movimento rápido. Pare a série se perder velocidade.</li>
+    <li><b>Força:</b> termine com 2 a 3 repetições de reserva (RIR 2–3), sem falha.</li>
+    <li><b>Carga:</b> ao completar todas as repetições com essa reserva, aumente o mínimo possível no treino seguinte.</li>
+    <li><b>Flexão:</b> com todas as séries inclinadas do dia em 10 e corpo reto, em 2 treinos seguidos, baixe o apoio um nível.</li>
+    <li><b>Teste no chão:</b> 1 flexão completa na quarta das semanas 2, 4 e 6, antes da flexão inclinada.</li>
+    <li><b>Tornozelo:</b> se doer, inchar ou falsear, corte saltos, frenagens e mudanças de direção naquele dia e fale com o fisio.</li>
   </ul></div>
 </section>
 
@@ -533,7 +534,7 @@ const store={
   if(window.storage){try{await window.storage.set(k,v,false)}catch(e){}}}
 };
 const K={s:'sessoes',c:'checkins',b:'medidas',g:'config',f:'fotos'};
-let SES=[],CHK={},MED=[],FOT=[],CFG={inicio:null,modo:'3x'};
+let SES=[],CHK={},MED=[],FOT=[],CFG={inicio:null};
 
 /* ============ FRASES ============ */
 const FRASES=[
@@ -587,113 +588,103 @@ function figura(l,p1,p2){const S=SH[l];let p='';
 
 /* ============ PROGRAMA ============ */
 const P={
-A:{l:'A',dia:'Segunda',nome:'Fullbody 1',res:'Agachamento e barra assistida na frente, com você inteira. Os três treinos agora são de corpo inteiro — nenhum grupo espera a semana seguinte.',ex:[
- {id:'f1e1',n:'Agachamento no smith (29)',s:4,min:6,max:8,rir:'RIR 2',d:'2–3 min',v:'agachamento máquina smith técnica mulher',
-  p:['quad','gluteo'],sc:['adutor','lombar','abdomen'],
-  x:['Pés um pouco à frente do corpo, na largura dos ombros, barra apoiada no trapézio.','Destrave girando os pulsos e desça controlada até a coxa passar da paralela.','A guia do smith tira o equilíbrio da conta — use isso para descer mais fundo, não para pegar mais peso.','Suba empurrando o chão com o pé inteiro, sem travar o joelho no topo.'],
-  e:['Pé muito à frente, que joga a carga toda no joelho na subida.','Encurtar a descida porque a máquina permite carga alta — amplitude antes de peso.']},
- {id:'f1e2',n:'Barra no gravitron',s:4,min:6,max:8,rir:'RIR 2',d:'2 min',v:'barra fixa gravitron assistida técnica',
-  p:['dorsal'],sc:['biceps','trapezio','delt_p'],
-  x:['Registre a carga de assistência: aqui quanto MENOR o número, mais forte você está.','Comece do braço estendido, sem soltar o ombro da articulação.','Puxe levando o peito à barra, cotovelo descendo para baixo e para trás.','Desça em 3 segundos — a negativa é o que constrói a primeira barra livre.'],
-  e:['Encurtar a amplitude embaixo para fechar a série.','Subir a assistência no meio da série em vez de encerrar.']},
- {id:'f1e3',n:'Mesa flexora (05)',s:3,min:10,max:12,rir:'RIR 2',d:'75 s',v:'mesa flexora deitada técnica correta',
-  p:['post'],sc:['pant','gluteo'],
-  x:['Deitada, o rolo logo acima do calcanhar e o joelho livre da borda do banco.','Quadril colado no apoio o movimento inteiro.','Flexione até o rolo quase tocar o glúteo e segure 1 segundo.','Desça em 3 segundos, sem deixar o peso bater na pilha.'],
-  e:['Levantar o quadril para ajudar na subida.','Soltar a volta e perder justamente a parte que protege o posterior.']},
- {id:'f1e4',n:'Desenvolvimento com halteres',s:4,min:10,max:12,rir:'RIR 2',d:'90 s',v:'desenvolvimento com halteres sentado técnica',
-  p:['delt_a'],sc:['triceps','trapezio','abdomen'],
-  x:['Sentada com o banco quase reto, costela para baixo e abdômen travado.','Halteres na altura das orelhas, cotovelo levemente à frente do tronco.','Empurre para cima até quase estender, sem bater os halteres.','Desça controlada até a altura do queixo, sentindo o ombro trabalhar.'],
-  e:['Arquear a lombar para empurrar mais peso.','Abrir o cotovelo em linha com as orelhas, o que castiga o ombro.']},
- {id:'f1e5',n:'Cadeira extensora articulada (07)',s:3,min:10,max:12,rir:'RIR 2',d:'75 s',v:'cadeira extensora técnica correta',
-  p:['quad'],sc:[],
-  x:['Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina.','Estenda até quase travar e segure 1 segundo no topo.','Desça em 3 segundos — a fase negativa é o estímulo.','Expire ao estender; não prenda a respiração.'],
-  e:['Jogar o quadril para cima para ajudar — glúteo colado no banco.','Soltar a carga na descida em vez de frear.']},
- {id:'f1e6',n:'Rosca direta',s:3,min:10,max:12,rir:'RIR 2',d:'60 s',v:'rosca direta barra técnica correta',
-  p:['biceps'],sc:['antebraco'],
-  x:['Em pé, cotovelo fixo ao lado do tronco do início ao fim.','Suba até a contração completa sem levar o cotovelo à frente.','Desça em 2 a 3 segundos, estendendo o braço por inteiro.','Punho firme e neutro — pegada forte é o que segura a guarda.'],
-  e:['Balançar o tronco para tirar a barra do ponto travado.','Parar no meio da descida e nunca estender o braço.']},
- {id:'f1e7',n:'Gêmeos sentado (34)',s:3,min:10,max:12,rir:'RIR 1',d:'60 s',v:'panturrilha sentado máquina técnica',
-  p:['pant'],sc:[],
-  x:['Ponta do pé na plataforma, calcanhar livre para descer abaixo da linha.','Suba o mais alto que conseguir e segure 2 segundos contraída.','Desça até o alongamento completo, sem quicar.','Joelho dobrado aqui pega o sóleo, a parte que aguenta corrida longa.'],
-  e:['Amplitude curta e rápida, o erro mais comum do exercício.','Empurrar com as mãos no apoio e tirar carga da panturrilha.']},
- {id:'f1e8',n:'Prancha isométrica',s:3,min:30,max:60,rir:'até a falha · segundos',d:'45 s',v:'prancha isométrica abdominal técnica correta',
-  p:['abdomen'],sc:['obliquo','gluteo'],
-  x:['Antebraços no chão, cotovelo embaixo do ombro, corpo em linha reta do calcanhar à cabeça.','Contraia glúteo e abdômen juntos e respire normal — não prenda o ar.','Registre os segundos no campo de repetições. Vá até a falha de postura, não de dor.','Quando a lombar começar a ceder, encerre: a série acabou ali.'],
-  e:['Quadril caindo aos poucos sem você perceber — filme de lado uma vez.','Empinar o quadril para aliviar, o que tira o abdômen da conta.']}]},
-
-B:{l:'B',dia:'Quarta',nome:'Fullbody 2',res:'Terra, supino e remada no mesmo dia — o treino mais pesado de tronco da semana. Adutor e abdutor no fim são o que segura o joelho no chute e na mudança de direção.',ex:[
- {id:'f2e1',n:'Levantamento terra',s:4,min:6,max:8,rir:'RIR 2',d:'2–3 min',v:'levantamento terra convencional técnica mulher',
+A:{l:'A',dia:'Segunda',nome:'Potência e força',res:'Saltos primeiro, com você inteira; depois terra e búlgaro. Termine com reserva: amanhã tem 3h de luta.',ex:[
+ {id:'n1salto',n:'Salto na caixa baixa',k:'2',w:[2,2,3,3,3,1],min:4,max:4,rir:'rápido, sem perder velocidade',d:'1–2 min',lado:'',up:'MANTER',bw:1,v:'box jump caixa baixa técnica aterrissagem',
+  p:['quad','gluteo'],sc:['pant','post'],
+  x:['Caixa baixa e estável, pés na largura do quadril.','Salte com os braços ajudando e aterrisse macio, com o pé inteiro na caixa.','Estabilize 1 segundo antes de ficar em pé.','Desça um pé por vez, nunca saltando para trás.'],
+  e:['Escolher caixa alta e aterrissar encolhida.','Continuar a série quando o salto já ficou lento.']},
+ {id:'n1lateral',n:'Salto lateral com freio',k:'3',w:[2,2,3,3,3,1],min:4,max:4,rir:'rápido, sem perder velocidade',d:'1–2 min',lado:' por lado',up:'MANTER',bw:1,v:'salto lateral skater jump aterrissagem controlada',
+  p:['gluteo','abdutor'],sc:['quad','adutor','pant'],
+  x:['Saia de uma perna e aterrisse na outra, de lado.','Freie com quadril para trás e joelho alinhado ao pé.','Segure a posição 1 a 2 segundos antes do próximo salto.','Aumente a distância só se a aterrissagem estiver parada.'],
+  e:['Deixar o joelho cair para dentro na chegada.','Emendar os saltos sem frear.']},
+ {id:'f2e1',n:'Levantamento terra',k:'4',w:[2,2,3,3,3,2],min:6,max:6,rir:'RIR 2–3',d:'2 min',lado:'',up:'SUBIR CARGA',bw:0,v:'levantamento terra convencional técnica mulher',
   p:['post','gluteo'],sc:['lombar','dorsal','trapezio'],
   x:['Barra rente à canela, pés na largura do quadril, mão por fora da perna.','Encaixe o quadril para baixo, peito alto e lombar neutra antes de tirar a barra do chão.','Empurre o chão com a perna, deixando a barra raspar a coxa na subida.','Trave glúteo no topo sem jogar o quadril à frente, e desça pelo mesmo caminho.'],
   e:['Puxar com as costas antes da perna — o quadril sobe primeiro e a lombar arredonda.','Afastar a barra do corpo, o que multiplica a carga na lombar.']},
- {id:'f2e2',n:'Supino com halteres',s:4,min:10,max:12,rir:'RIR 2',d:'2 min',v:'supino reto com halteres técnica',
-  p:['peito'],sc:['delt_a','triceps'],
-  x:['Escápula encaixada no banco e peito aberto do início ao fim.','Cotovelo a cerca de 45 graus do tronco, nunca aberto em T.','Desça até o halter na linha do peito, sentindo alongar.','Empurre para cima e levemente para dentro, sem bater os halteres.'],
-  e:['Descer demais até o ombro girar para a frente.','Arquear a lombar para empurrar mais peso.']},
- {id:'f2e3',n:'Remada curvada',s:4,min:10,max:12,rir:'RIR 2',d:'90 s',v:'remada curvada barra técnica',
-  p:['dorsal'],sc:['trapezio','delt_p','biceps','lombar'],
-  x:['Quadril para trás, tronco a cerca de 45 graus, coluna neutra.','Puxe a barra ao umbigo, cotovelo rente ao corpo.','Segure meio segundo contraída e desça controlada.','O tronco fica parado: quem se move é só o braço.'],
-  e:['Levantar o tronco a cada repetição — sinal de carga alta.','Arredondar a lombar, o erro mais perigoso aqui.']},
- {id:'f2e4',n:'Agachamento búlgaro',s:4,min:10,max:12,rir:'RIR 2',d:'90 s',v:'afundo bulgaro técnica correta',
+ {id:'f2e4',n:'Agachamento búlgaro',k:'5',w:[2,2,3,3,3,2],min:8,max:8,rir:'RIR 2–3',d:'60–90 s',lado:' por perna',up:'SUBIR CARGA',bw:0,v:'afundo bulgaro técnica correta',
   p:['quad','gluteo'],sc:['adutor','abdutor','abdomen'],
   x:['Pé de trás no banco, pé da frente a um passo largo à frente.','Desça na vertical até o joelho de trás quase tocar o chão.','Tronco inclinado à frente pega mais glúteo; ereto pega mais quadríceps.','Registre a carga de um halter. Todas as reps de uma perna, depois troque.'],
   e:['Passo curto demais, que joga o joelho muito à frente do pé.','Perder equilíbrio para o lado — reduza a carga, não a amplitude.']},
- {id:'f2e5',n:'Elevação lateral',s:3,min:10,max:12,rir:'RIR 2',d:'60 s',v:'elevação lateral halteres técnica correta',
-  p:['delt_a'],sc:['trapezio'],
-  x:['Em pé, cotovelo levemente dobrado e fixo nesse ângulo.','Suba pelos lados até a mão chegar à altura do ombro, não acima.','Conduza o movimento pelo cotovelo, como se ele puxasse o halter.','Desça em 2 a 3 segundos, sem deixar o braço cair.'],
-  e:['Encolher o trapézio e subir o ombro junto.','Usar impulso do tronco — se precisa balançar, reduza a carga.']},
- {id:'f2e6',n:'Extensor lombar (32)',s:3,min:10,max:12,rir:'RIR 2',d:'60 s',v:'extensora lombar banco romano técnica',
-  p:['lombar'],sc:['gluteo','post'],
-  x:['Apoio na altura do quadril, não na costela, para o movimento sair da lombar.','Desça até sentir o posterior e a lombar alongarem.','Suba até o tronco alinhar com a perna e pare ali.','Contraia o glúteo no topo em vez de forçar a lombar para trás.'],
-  e:['Hiperestender no topo, jogando o tronco para cima da linha.','Fazer rápido e com impulso, o que transforma em balanço.']},
- {id:'f2e7',n:'Cadeira adutora (01)',s:3,min:12,max:15,rir:'RIR 2',d:'45 s',v:'cadeira adutora técnica correta',
+ {id:'n1flex',n:'Flexão inclinada',k:'6A',w:[2,2,3,3,3,1],min:5,max:10,rir:'RIR 2–3',d:'45 s',lado:'',up:'BAIXAR APOIO',bw:1,v:'flexão inclinada mãos elevadas técnica',
+  p:['peito'],sc:['triceps','delt_a','abdomen'],
+  x:['Mãos em um apoio firme e fixo, um pouco mais abertas que os ombros.','Corpo em linha reta da cabeça ao calcanhar, glúteo e abdômen contraídos.','Desça o peito até perto do apoio, cotovelo a cerca de 45 graus do tronco.','Com todas as séries em 10 e corpo reto por 2 treinos seguidos, baixe o apoio um nível.'],
+  e:['Deixar o quadril cair ou empinar para terminar a série.','Baixar o apoio cedo demais e perder amplitude.']},
+ {id:'f1e2',n:'Barra no gravitron',k:'6B',w:[2,2,3,3,3,1],min:6,max:8,rir:'RIR 2–3',d:'60 s',lado:'',up:'MENOS AJUDA',bw:0,v:'barra fixa gravitron assistida técnica',
+  p:['dorsal'],sc:['biceps','trapezio','delt_p'],
+  x:['Registre a carga de assistência: aqui quanto MENOR o número, mais forte você está.','Comece do braço estendido, sem soltar o ombro da articulação.','Puxe levando o peito à barra, cotovelo descendo para baixo e para trás.','Desça em 3 segundos — a negativa é o que constrói a primeira barra livre.'],
+  e:['Encurtar a amplitude embaixo para fechar a série.','Subir a assistência no meio da série em vez de encerrar.']},
+ {id:'f1e3',n:'Mesa flexora (05)',k:'7',w:[2,2,0,0,0,0],min:10,max:10,rir:'RIR 2–3',d:'60–90 s',lado:'',up:'SUBIR CARGA',bw:0,v:'mesa flexora deitada técnica correta',
+  p:['post'],sc:['pant','gluteo'],
+  x:['Deitada, o rolo logo acima do calcanhar e o joelho livre da borda do banco.','Quadril colado no apoio o movimento inteiro.','Flexione até o rolo quase tocar o glúteo e segure 1 segundo.','Desça em 3 segundos, sem deixar o peso bater na pilha.'],
+  e:['Levantar o quadril para ajudar na subida.','Soltar a volta e perder justamente a parte que protege o posterior.']},
+ {id:'n1nord',n:'Nórdica com ajuda',k:'7',w:[0,0,1,2,2,1],min:3,max:5,rir:'RIR 2–3',d:'60–90 s',lado:'',up:'MENOS AJUDA',bw:1,v:'nordic curl assistida elástico iniciante',
+  p:['post'],sc:['gluteo','abdomen'],
+  x:['Ajoelhada em algo macio, com os tornozelos bem presos.','Corpo reto do joelho à cabeça, glúteo contraído.','Desça o mais devagar que conseguir, com ajuda de elástico ou de alguém.','Apoie as mãos no fim e empurre para voltar.'],
+  e:['Dobrar o quadril para aliviar o posterior.','Tirar a ajuda cedo demais e despencar na descida.']},
+ {id:'f2e7',n:'Cadeira adutora (01)',k:'8A',w:[2,2,2,2,2,1],min:12,max:12,rir:'RIR 2–3',d:'30 s',lado:'',up:'SUBIR CARGA',bw:0,v:'cadeira adutora técnica correta',
   p:['adutor'],sc:[],
   x:['Costas apoiadas no encosto, joelho encaixado nos apoios.','Feche as pernas de forma controlada e segure 1 segundo no fim.','Abra em 3 segundos até sentir o adutor alongar.','Adutor forte é o que protege a virilha no chute e no drible.'],
   e:['Deixar o peso abrir as pernas sozinho na volta.','Jogar o tronco à frente para conseguir fechar.']},
- {id:'f2e8',n:'Cadeira abdutora (02)',s:3,min:12,max:15,rir:'RIR 2',d:'45 s',v:'cadeira abdutora técnica correta',
-  p:['abdutor'],sc:['gluteo'],
-  x:['Sentada com a coluna apoiada, sem inclinar o tronco à frente.','Abra até o limite confortável e segure 1 segundo contraída.','Feche em 3 segundos, controlando a volta.','É o glúteo médio: é ele que impede o joelho de cair para dentro.'],
-  e:['Usar impulso e bater a pilha de peso a cada repetição.','Inclinar o tronco à frente, o que troca o glúteo médio pela lombar.']},
- {id:'f2e9',n:'Abdominal supra no declinado',s:3,min:10,max:12,rir:'RIR 2',d:'45 s',v:'abdominal supra banco declinado técnica',
+ {id:'n1joelho',n:'Elevação de joelhos',k:'8B',w:[2,2,2,2,2,1],min:8,max:10,rir:'RIR 2–3',d:'45 s',lado:'',up:'MAIS LENTO',bw:1,v:'elevação de joelhos na paralela abdominal técnica',
   p:['abdomen'],sc:['obliquo'],
-  x:['Pés travados no apoio, mãos no peito ou ao lado da cabeça sem puxar o pescoço.','Enrole a coluna subindo vértebra por vértebra, não em bloco.','Suba só até a escápula sair do banco e expire no topo.','Desça em 3 segundos, sem relaxar totalmente entre as reps.'],
-  e:['Puxar a cabeça com as mãos e forçar o pescoço.','Subir em bloco usando o flexor do quadril em vez do abdômen.']}]},
+  x:['Antebraços apoiados, ombros longe das orelhas.','Suba os joelhos enrolando o quadril para cima.','Segure meio segundo no topo e expire.','Desça devagar, sem balançar.'],
+  e:['Usar embalo das pernas.','Subir só a coxa, sem enrolar o quadril.']}]},
 
-C:{l:'C',dia:'Sexta',nome:'Fullbody 3',res:'Leg press e pulley abrindo, tríceps e prancha lateral fechando. Fecha a semana com o corpo inteiro, do quadríceps ao core.',ex:[
- {id:'f3e1',n:'Leg press 45',s:4,min:6,max:8,rir:'RIR 2',d:'2–3 min',v:'leg press 45 graus técnica correta',
-  p:['quad','gluteo'],sc:['post','adutor'],
-  x:['Pés na largura dos ombros, na metade de cima da plataforma.','Desça até o joelho chegar perto de 90 graus, sem a lombar descolar do encosto.','Empurre com o pé inteiro e pare antes de travar o joelho no fim.','Se a lombar arredondar embaixo, você desceu além da sua amplitude: suba os pés na plataforma.'],
-  e:['Descer tanto que o quadril enrola e a lombar sai do apoio.','Travar o joelho no topo e descansar na articulação em vez do músculo.']},
- {id:'f3e2',n:'Pulley frente',s:4,min:10,max:12,rir:'RIR 2',d:'2 min',v:'puxada frente pulley técnica correta',
-  p:['dorsal'],sc:['biceps','trapezio','delt_p'],
-  x:['Pegada um pouco mais larga que os ombros, peito aberto e tronco quase reto.','Puxe a barra à clavícula levando o cotovelo para baixo e para trás.','Segure meio segundo embaixo, sentindo as costas contraírem.','Suba controlada até estender o cotovelo sem soltar o ombro.'],
-  e:['Puxar com o bíceps e jogar o tronco para trás para compensar.','Encolher o ombro na subida em vez de manter a escápula encaixada.']},
- {id:'f3e3',n:'Cadeira flexora (04)',s:3,min:10,max:12,rir:'RIR 2',d:'75 s',v:'cadeira flexora sentada técnica',
+B:{l:'B',dia:'Quarta',nome:'Rotação e tronco',res:'Arremesso e soco rápidos, depois glúteo, empurrada, puxada e core.',ex:[
+ {id:'n2arrem',n:'Arremesso rotacional de medicine ball',k:'2',w:[2,2,3,3,3,1],min:4,max:4,rir:'rápido, sem perder velocidade',d:'1–2 min',lado:' por lado',up:'MANTER',bw:0,v:'arremesso rotacional medicine ball parede',
+  p:['obliquo'],sc:['gluteo','abdomen','delt_a'],
+  x:['De lado para uma parede própria para arremesso, joelhos soltos.','Carregue o quadril de trás e gire o pé junto.','A força sai do chão, passa pelo quadril e termina na mão.','Bola leve: ela precisa sair rápida.'],
+  e:['Girar só o braço, com o quadril parado.','Usar bola pesada e perder velocidade.']},
+ {id:'n2soco',n:'Soco leve na polia ou elástico',k:'3',w:[2,2,3,3,3,1],min:5,max:5,rir:'rápido, sem perder velocidade · termine com 5 s de socos sem peso',d:'1–2 min',lado:' por lado',up:'MANTER',bw:0,v:'soco na polia elástico boxe potência',
+  p:['delt_a','peito'],sc:['triceps','obliquo','abdomen'],
+  x:['Em base de luta, polia ou elástico atrás de você, na altura do ombro.','Gire pé e quadril e solte o soco, com punho alinhado.','Volte controlada para a guarda.','Terminou as repetições do lado: 5 s de socos rápidos sem peso.'],
+  e:['Carga alta, que muda a mecânica do soco.','Baixar a outra mão da guarda.']},
+ {id:'n2pelv',n:'Elevação pélvica',k:'4',w:[2,2,3,3,3,2],min:8,max:8,rir:'RIR 2–3',d:'90 s',lado:'',up:'SUBIR CARGA',bw:0,v:'elevação pélvica barra hip thrust técnica',
+  p:['gluteo'],sc:['post','abdomen'],
+  x:['Escápulas apoiadas no banco, barra com proteção na dobra do quadril.','Pés de modo que a canela fique vertical no topo.','Suba contraindo o glúteo, com costela baixa e queixo recolhido.','Segure 1 segundo no topo e desça controlada.'],
+  e:['Arquear a lombar para subir mais.','Empurrar com a ponta do pé.']},
+ {id:'n1flex',n:'Flexão inclinada',k:'5A',w:[1,1,2,2,2,1],min:5,max:10,rir:'RIR 2–3',d:'45 s',lado:'',up:'BAIXAR APOIO',bw:1,v:'flexão inclinada mãos elevadas técnica',
+  p:['peito'],sc:['triceps','delt_a','abdomen'],
+  x:['Mãos em um apoio firme e fixo, um pouco mais abertas que os ombros.','Corpo em linha reta da cabeça ao calcanhar, glúteo e abdômen contraídos.','Desça o peito até perto do apoio, cotovelo a cerca de 45 graus do tronco.','Com todas as séries em 10 e corpo reto por 2 treinos seguidos, baixe o apoio um nível.'],
+  e:['Deixar o quadril cair ou empinar para terminar a série.','Baixar o apoio cedo demais e perder amplitude.']},
+ {id:'n2neg',n:'Flexão negativa',k:'5A',w:[1,1,2,2,2,0],min:3,max:5,rir:'RIR 2–3',d:'45 s',lado:'',up:'MAIS LENTO',bw:1,v:'flexão negativa excêntrica iniciante',
+  p:['peito'],sc:['triceps','delt_a','abdomen'],
+  x:['Comece no alto, em prancha, com as mãos no chão.','Desça em 3 a 5 segundos com o corpo reto.','Chegou ao chão: apoie os joelhos e volte para o alto.','Faça depois das séries inclinadas.'],
+  e:['Despencar na metade final.','Deixar o quadril chegar antes do peito.']},
+ {id:'n2remada',n:'Remada com peito apoiado',k:'5B',w:[2,2,3,3,3,2],min:8,max:8,rir:'RIR 2–3',d:'60 s',lado:'',up:'SUBIR CARGA',bw:0,v:'remada peito apoiado banco inclinado halteres',
+  p:['dorsal'],sc:['trapezio','delt_p','biceps'],
+  x:['Peito colado no apoio e pés firmes.','Puxe o cotovelo para trás, em direção ao quadril.','Segure meio segundo, juntando as escápulas.','Desça até estender o braço, sem soltar o ombro.'],
+  e:['Descolar o peito para puxar mais peso.','Encolher os ombros.']},
+ {id:'f1e4',n:'Desenvolvimento com halteres',k:'6A',w:[2,2,2,2,2,1],min:8,max:8,rir:'RIR 2–3',d:'45 s',lado:'',up:'SUBIR CARGA',bw:0,v:'desenvolvimento com halteres sentado técnica',
+  p:['delt_a'],sc:['triceps','trapezio','abdomen'],
+  x:['Sentada com o banco quase reto, costela para baixo e abdômen travado.','Halteres na altura das orelhas, cotovelo levemente à frente do tronco.','Empurre para cima até quase estender, sem bater os halteres.','Desça controlada até a altura do queixo, sentindo o ombro trabalhar.'],
+  e:['Arquear a lombar para empurrar mais peso.','Abrir o cotovelo em linha com as orelhas, o que castiga o ombro.']},
+ {id:'n2flexu',n:'Cadeira flexora unilateral (04)',k:'6B',w:[2,2,2,2,2,1],min:10,max:10,rir:'RIR 2–3',d:'45 s',lado:' por perna',up:'SUBIR CARGA',bw:0,v:'cadeira flexora sentada técnica',
   p:['post'],sc:['pant'],
   x:['Joelho alinhado ao eixo da máquina e o rolo logo acima do calcanhar.','Puxe o rolo para baixo e para trás, segurando 1 segundo no fim.','Volte em 3 segundos, sem deixar a carga te empurrar.','Sentada o posterior trabalha alongado — é o complemento da mesa flexora.'],
   e:['Deslizar o quadril à frente no banco quando cansa.','Amplitude curta, indo e voltando só no meio do movimento.']},
- {id:'f3e4',n:'Elevação frontal na polia',s:3,min:10,max:12,rir:'RIR 2',d:'60 s',v:'elevação frontal polia técnica correta',
-  p:['delt_a'],sc:['peito','trapezio'],
-  x:['Polia baixa, de costas para o aparelho, braço quase estendido.','Suba à frente até a mão chegar à altura do ombro e pare ali.','Desça em 3 segundos resistindo ao cabo, que puxa o tempo todo.','Abdômen travado para o tronco não balançar para trás.'],
-  e:['Subir acima do ombro e transferir o esforço para o trapézio.','Usar impulso de quadril a cada repetição.']},
- {id:'f3e5',n:'Cadeira extensora (06)',s:3,min:10,max:12,rir:'RIR 2',d:'75 s',v:'cadeira extensora técnica correta',
-  p:['quad'],sc:[],
-  x:['Encosto ajustado para o joelho ficar alinhado ao eixo da máquina.','Estenda até quase travar e segure 1 segundo no topo.','Desça em 3 segundos — é a negativa que constrói.','Expire ao estender; não prenda a respiração.'],
-  e:['Jogar o quadril para cima para ajudar — glúteo colado no banco.','Soltar a carga na descida em vez de frear.']},
- {id:'f3e6',n:'Gêmeos na cadeira horizontal (03)',s:4,min:10,max:12,rir:'RIR 1',d:'60 s',v:'panturrilha leg press horizontal técnica',
-  p:['pant'],sc:[],
-  x:['Ponta do pé na plataforma, calcanhar livre para descer abaixo da linha.','Empurre até a extensão máxima do tornozelo e segure 2 segundos.','Desça até o alongamento completo, sem quicar.','Joelho estendido aqui pega o gastrocnêmio, o músculo do salto.'],
-  e:['Amplitude curta e rápida, o erro mais comum do exercício.','Dobrar o joelho para ajudar a empurrar a plataforma.']},
- {id:'f3e7',n:'Tríceps pulley',s:3,min:10,max:12,rir:'RIR 2',d:'60 s',v:'tríceps pulley corda técnica correta',
-  p:['triceps'],sc:['antebraco'],
-  x:['Cotovelo colado ao lado do corpo e fixo — só o antebraço se move.','Estenda até travar e abra a corda no fim do movimento.','Volte em 3 segundos, sem deixar o cotovelo subir à frente.','Tronco levemente inclinado e parado durante a série.'],
-  e:['Abrir o cotovelo para longe do corpo e virar uma empurrada.','Balançar o tronco para vencer as últimas repetições.']},
- {id:'f3e8',n:'Prancha lateral',s:3,min:30,max:45,rir:'até a falha · segundos',d:'45 s',v:'prancha lateral técnica correta',
-  p:['obliquo'],sc:['abdomen','abdutor','gluteo'],
-  x:['De lado, cotovelo embaixo do ombro, corpo em linha reta do pé à cabeça.','Suba o quadril e mantenha ele alto, sem rodar o tronco para o chão.','Registre os segundos no campo de repetições. Cada lado.','Vá até a falha de postura: quando o quadril cair, a série acabou.'],
-  e:['Deixar o quadril descer aos poucos sem perceber.','Rodar o tronco para a frente e sair da prancha lateral de verdade.']}]}};
+ {id:'n2pallof',n:'Pallof press',k:'7A',w:[2,2,2,2,2,1],min:10,max:10,rir:'RIR 2–3',d:'30 s',lado:' por lado',up:'SUBIR CARGA',bw:0,v:'pallof press polia técnica',
+  p:['obliquo','abdomen'],sc:['gluteo'],
+  x:['De lado para a polia, cabo na altura do peito.','Estenda os braços à frente sem deixar o tronco girar.','Segure 1 a 2 segundos e volte ao peito.','Joelhos soltos, glúteo e abdômen firmes.'],
+  e:['Deixar o cabo rodar o tronco.','Prender a respiração.']},
+ {id:'n2dead',n:'Dead bug',k:'7B',w:[2,2,2,2,2,1],min:8,max:8,rir:'RIR 2–3',d:'45 s',lado:' por lado',up:'MAIS LENTO',bw:1,v:'dead bug abdominal técnica',
+  p:['abdomen'],sc:['obliquo'],
+  x:['Deitada, braços para o teto e joelhos a 90 graus.','Cole a lombar no chão antes de começar.','Estenda braço e perna opostos enquanto expira.','Volte devagar e troque de lado.'],
+  e:['Deixar a lombar descolar do chão.','Fazer rápido demais.']}]}};
 
-const AQ=['5 min de bike, corda ou esteira leve','Ponte de glúteo com marcha — 10 de cada lado','Balanço de perna à frente e lateral — 12 de cada','Rotação externa com elástico — 15','1 série do primeiro exercício com barra vazia ou 50% da carga'];
+/* Agilidade de sábado: r = [semanas 1, 2 e 6, semanas 3 a 5] */
+const AG=[
+ {n:'Frenagem',t:'Acelere 10 m e pare em 3 passos curtos, com o quadril baixo.',r:['2×','3×'],d:'45 s'},
+ {n:'Lateral + tiro',t:'Deslize de lado por 5 m, gire e acelere 10 m.',r:['1× por lado','3× por lado'],d:'60 s'},
+ {n:'Reação',t:'Um colega aponta ou chama a direção e você sai por 5 m.',r:['3×','6×'],d:'45 s'},
+ {n:'5-10-5',t:'Alterne o lado da primeira virada.',r:['2×','4×'],d:'60–90 s'},
+ {n:'Tiro de 15 m',t:'Saindo parada ou de um trote.',r:['2×','3×'],d:'45–60 s'}];
+
+/* Programa anterior: só os nomes, para o histórico e os gráficos continuarem legíveis */
+const LEG={f1e1:'Agachamento no smith (29)',f1e2:'Barra no gravitron',f1e3:'Mesa flexora (05)',f1e4:'Desenvolvimento com halteres',f1e5:'Cadeira extensora articulada (07)',f1e6:'Rosca direta',f1e7:'Gêmeos sentado (34)',f1e8:'Prancha isométrica',f2e1:'Levantamento terra',f2e2:'Supino com halteres',f2e3:'Remada curvada',f2e4:'Agachamento búlgaro',f2e5:'Elevação lateral',f2e6:'Extensor lombar (32)',f2e7:'Cadeira adutora (01)',f2e8:'Cadeira abdutora (02)',f2e9:'Abdominal supra no declinado',f3e1:'Leg press 45',f3e2:'Pulley frente',f3e3:'Cadeira flexora (04)',f3e4:'Elevação frontal na polia',f3e5:'Cadeira extensora (06)',f3e6:'Gêmeos na cadeira horizontal (03)',f3e7:'Tríceps pulley',f3e8:'Prancha lateral'};
+const LEGT={A:'Fullbody 1',B:'Fullbody 2',C:'Fullbody 3'};
+
+const AQ=['Esteira, 5 min: caminhada rápida até um trote leve, aumentando aos poucos','Mobilidade, 1,5 min: tornozelo no joelho à parede, afundo com giro e balanço de perna, mais os exercícios da fisio','Ativação, 1,5 min: pulinhos leves no lugar + pés rápidos sobre uma linha, 2x10 s'];
 
 const M={
 M1:{nome:'Mobilidade dinâmica',q:'Domingo ou antes da musculação · 10–12 min',
@@ -729,12 +720,23 @@ const fd=i=>i.slice(8,10)+'/'+i.slice(5,7);
 const e1=(k,r)=>k>0?k*(1+r/30):r;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tst(m,siu){const t=$('#tst');t.textContent=m;t.className=siu?'on siu':'on';setTimeout(()=>t.className='',2200)}
-function gx(id){for(const k in P){const e=P[k].ex.find(x=>x.id===id);if(e)return e}return null}
-function ser(e){return CFG.modo==='2x'&&e.s2?e.s2:e.s}
+function gx(id){for(const k in P){const e=P[k].ex.find(x=>x.id===id);if(e)return e}return LEG[id]?{n:LEG[id]}:null}
+function sem(d){if(!CFG.inicio)return 1;const n=Math.floor((new Date(d)-new Date(CFG.inicio))/864e5);return n<0?1:Math.floor(n/7)%6+1}
+function fase(w){return w<=2?['ADAPTAÇÃO','var(--musc)']:w<=5?['VOLUME CHEIO','var(--muay)']:['SEMANA LEVE','var(--mob)']}
+function ser(e){return e.w[sem(fD)-1]}
+/* Troca de programa: reinicia o ciclo de 6 semanas uma única vez, sem tocar no histórico */
+function migra(){if(CFG.prog===2)return false;
+ const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));const seg=iso(d);
+ CFG.inicio=seg<'2027-01-04'?'2027-01-04':seg;CFG.prog=2;delete CFG.modo;return true}
 function last(id){for(let i=SES.length-1;i>=0;i--){const s=SES[i];if(s.sets[id]&&s.sets[id].some(x=>x.reps>0))return s}return null}
 function verd(id){const s=last(id);if(!s)return['new','ESTREIA'];const e=gx(id),a=s.sets[id].filter(x=>x.reps>0);
  if(!a.length)return['new','ESTREIA'];
- if(a.every(x=>x.reps>=e.max))return['up','SUBIR CARGA'];
+ const topo=y=>y.every(x=>x.reps>=e.max);
+ if(topo(a)){
+  if(e.up==='MANTER')return['hold','MANTER'];
+  if(id==='n1flex'){const h=SES.filter(z=>z.sets[id]&&z.sets[id].some(x=>x.reps>0)),b=h[h.length-2];
+   if(!b||!topo(b.sets[id].filter(x=>x.reps>0)))return['hold','REPETIR 1×']}
+  return['up',e.up]}
  if(a.some(x=>x.reps<e.min))return['down','REPETIR'];
  return['hold','SOMAR REPS']}
 function diaDoAno(){const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
@@ -754,10 +756,9 @@ function topo(){
 }
 
 /* ============ SEMANA ============ */
-function agenda(){const a={1:['A','MUSC'],2:['MUAY THAI','MUAY'],3:['B','MUSC'],4:['MUAY THAI','MUAY'],5:['C','MUSC'],6:['FUTEBOL','FUT'],0:['MOBILIDADE','OFF']};
- if(CFG.modo==='2x')a[5]=['LIVRE','OFF'];return a}
+function agenda(){return{1:['A','MUSC'],2:['MUAY + BOXE','MUAY'],3:['B','MUSC'],4:['MUAY + BOXE','MUAY'],5:['DESCANSO','OFF'],6:['FUTEBOL','FUT'],0:['DESCANSO','OFF']}}
 const ROT=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'],ORD=[1,2,3,4,5,6,0];
-const CURTO={'MUAY THAI':'MUAY','FUTEBOL':'FUT','MOBILIDADE':'MOB','LIVRE':'—'};
+const CURTO={'MUAY + BOXE':'MUAY','FUTEBOL':'FUT','DESCANSO':'—'};
 function semana(){const a=agenda(),dh=new Date().getDay();
  const base=new Date();base.setDate(base.getDate()-((base.getDay()+6)%7));
  $('#week').innerHTML=ORD.map((d,i)=>{const x=a[d],dt=new Date(base);dt.setDate(base.getDate()+i);
@@ -773,24 +774,22 @@ function hoje(){
   $('#dTitle').textContent=`TREINO ${p.l} — ${p.nome}`;$('#dSub').textContent=p.res;
   $('#dAct').innerHTML=`<button class="btn" onclick="abrir('${p.l}')">ABRIR FICHA ${p.l}</button>`;
  }else if(a[1]==='MUAY'){
-  $('#dTitle').textContent='MUAY THAI';
-  $('#dSub').textContent='Aquecimento e alongamento ficam com o professor. Seu trabalho hoje é aparecer.';
+  $('#dTitle').textContent='MUAY THAI + BOXE';
+  $('#dSub').textContent='Muay thai das 18h às 20h e boxe das 20h às 21h. O aquecimento fica com o professor.';
   $('#dAct').innerHTML='<button class="btn" onclick="marcar(\'MUAY\')">CHECK-IN MUAY THAI</button>';
  }else if(a[1]==='FUT'){
-  $('#dTitle').textContent='FUTEBOL';
-  $('#dSub').textContent='Aqueça o quadril e o tornozelo antes. Flexibilidade depois do jogo, se sobrar energia.';
-  $('#dAct').innerHTML='<button class="btn" onclick="marcar(\'FUT\')">CHECK-IN FUTEBOL</button><button class="btn g" onclick="abrirM(\'M1\')">MOBILIDADE</button>';
+  $('#dTitle').textContent='AGILIDADE + FUTEBOL';
+  const cheia=sem(hj())>=3&&sem(hj())<=5;
+  $('#dSub').textContent=`Aquecimento às ${cheia?'15h55':'16h05'}, agilidade às ${cheia?'16h05':'16h15'} e futebol das 16h30 às 19h30.`;
+  $('#dAct').innerHTML='<button class="btn" onclick="abrir(\'S\')">ABRIR AGILIDADE</button><button class="btn g" onclick="marcar(\'FUT\')">CHECK-IN FUTEBOL</button>';
  }else{
-  $('#dTitle').textContent=CFG.modo==='2x'&&dw===5?'DIA LIVRE':'RECUPERAÇÃO';
-  $('#dSub').textContent='Dia de flexibilidade — e o lugar da natação leve quando ela entrar na rotina.';
+  $('#dTitle').textContent='RECUPERAÇÃO';
+  $('#dSub').textContent='Sem treino pesado hoje. Se quiser, faça a rotina de flexibilidade.';
   $('#dAct').innerHTML='<button class="btn g" onclick="abrirM(\'M2\')">ROTINA DE FLEXIBILIDADE</button>'}
- if(CFG.inicio){const df=Math.floor((new Date(hj())-new Date(CFG.inicio))/864e5);
-  let w=Math.max(1,Math.floor(df/7)+1);w=((w-1)%9)+1;
-  $('#wN').textContent=w;const f=w<=4?['BASE','var(--musc)']:w<=8?['INTENSIFICAÇÃO','var(--muay)']:['DELOAD','var(--mob)'];
-  $('#wP').textContent=f[0];$('#wP').style.color=f[1];
-  $('#modeTag').textContent=`MODO ${CFG.modo.toUpperCase()} · SEMANA ${w}`}
- checkins();
- document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===CFG.modo))}
+ const w=sem(hj()),f=fase(w);
+ $('#wN').textContent=w;$('#wP').textContent=f[0];$('#wP').style.color=f[1];
+ $('#modeTag').textContent=`SEMANA ${w} DE 6 · ${f[0]}`;
+ checkins()}
 
 const TIPOS=[['MUSC','MUSCULAÇÃO'],['MUAY','MUAY THAI'],['FUT','FUTEBOL'],['NAT','NATAÇÃO'],['MOB','MOBILIDADE']];
 const COR={MUSC:'var(--musc)',MUAY:'var(--muay)',FUT:'var(--fut)',NAT:'var(--nat)',MOB:'var(--mob)'};
@@ -818,26 +817,27 @@ async function marcar(k){const d=ciD;CHK[d]=CHK[d]||[];
 let fa='A',fD=hj();const rc={};
 function abrir(l){fa=l;nav('treino')}
 function ficha(){
- $('#fTabs').innerHTML=Object.keys(P).map(k=>`<button class="tab ${k===fa?'on':''}" data-f="${k}">${k} · ${P[k].nome}</button>`).join('');
+ $('#fTabs').innerHTML=[...Object.keys(P).map(k=>[k,`${k} · ${P[k].nome}`]),['S','Sábado · Agilidade']].map(([k,t])=>`<button class="tab ${k===fa?'on':''}" data-f="${k}">${t}</button>`).join('');
  $('#fTabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{fa=b.dataset.f;ficha()});
- const p=P[fa],ns=p.ex.reduce((a,e)=>a+ser(e),0);
+ if(fa==='S')return agilidade();
+ const p=P[fa],w=sem(fD),exs=p.ex.filter(e=>ser(e)>0),ns=exs.reduce((a,e)=>a+ser(e),0);
  let h=`<div class="cover ${p.l}"><div class="ph"></div><div class="sc"></div><div class="tag">${p.l}</div>
-  <div class="in"><h2>${p.nome}</h2><p>${p.dia} · ${p.ex.length} exercícios · ${ns} séries</p>
+  <div class="in"><h2>${p.nome}</h2><p>${p.dia} · semana ${w} de 6 · ${exs.length} exercícios · ${ns} séries</p>
   <p class="r">${p.res}</p></div></div>`;
- if(CFG.modo==='2x'&&fa==='C')h+=`<div class="card" style="border-color:rgba(255,197,61,.4)"><p class="lede" style="margin:0;color:var(--mob)">Você está no modo 2×. O treino C está fora da semana, mas continua aqui se sobrar um dia.</p></div>`;
  h+=`<details class="card" style="padding:12px 14px"><summary style="font-family:var(--disp);font-size:11px;letter-spacing:.1em;cursor:pointer">AQUECIMENTO · 8 MIN</summary><ul class="rules" style="margin-top:9px">${AQ.map(a=>`<li>${a}</li>`).join('')}</ul></details>`;
- p.ex.forEach(e=>{const [c,tx]=verd(e.id),s=last(e.id),n2=ser(e);
+ h+=`<div class="card full"><p class="lede" style="margin:0"><b>A e B</b> no mesmo número: alterne os dois, uma série de cada.${fa==='B'&&w%2===0?' <b style="color:var(--mob)">Teste de hoje:</b> 1 flexão completa no chão, antes da flexão inclinada.':''} Se o tornozelo doer, inchar ou falsear, corte os saltos e fale com o fisio.</p></div>`;
+ exs.forEach(e=>{const [c,tx]=verd(e.id),s=last(e.id),n2=ser(e);
   let ref='<div class="prev">Sem registro anterior — a primeira sessão é para calibrar.</div>';
   if(s){const a=s.sets[e.id].filter(x=>x.reps>0),kg=a[0]?a[0].kg:0;
    ref=`<div class="prev">Última ${fd(s.data)}: <b>${kg>0?kg+' kg':'peso corporal'}</b> · ${a.map(x=>x.reps).join(' / ')}</div>`}
   const un=/segundos/.test(e.rir)?'SEG':'REPS';let bx='';
   for(let i=0;i<n2;i++){const pv=s&&s.sets[e.id]&&s.sets[e.id][i]?s.sets[e.id][i]:null;
    bx+=`<div class="sb"><div class="n">SÉRIE ${i+1}</div>
-    <div class="f"><input inputmode="decimal" data-e="${e.id}" data-i="${i}" data-f="kg" placeholder="${pv?pv.kg:'0'}"><span class="u">KG</span></div>
+    ${e.bw?'':`<div class="f"><input inputmode="decimal" data-e="${e.id}" data-i="${i}" data-f="kg" placeholder="${pv?pv.kg:'0'}"><span class="u">KG</span></div>`}
     <div class="f"><input inputmode="numeric" data-e="${e.id}" data-i="${i}" data-f="reps" placeholder="${pv?pv.reps:e.min}"><span class="u">${un}</span></div></div>`}
   const ch=e.p.map(m=>`<span class="chip p">${MU[m]}</span>`).join('')+e.sc.map(m=>`<span class="chip s">${MU[m]}</span>`).join('');
-  h+=`<div class="ex"><div class="exh"><div style="min-width:0"><div class="exn">${e.n}</div>
-   <div class="exp">${n2} × ${e.min}–${e.max} · ${e.rir} · desc. ${e.d}</div></div><span class="stamp ${c}">${tx}</span></div>
+  h+=`<div class="ex"><div class="exh"><div style="min-width:0"><div class="exn">${e.k} · ${e.n}</div>
+   <div class="exp">${n2} × ${e.min===e.max?e.min:e.min+'–'+e.max}${e.lado} · ${e.rir} · desc. ${e.d}</div></div><span class="stamp ${c}">${tx}</span></div>
    ${ref}<div class="sets">${bx}</div>
    <button class="btn g sm" style="margin-top:8px" onclick="tmr('${e.d}')">CRONOMETRAR DESCANSO</button>
    <details class="guia"><summary>EXECUÇÃO E MÚSCULOS</summary><div class="gbody">
@@ -852,23 +852,31 @@ function ficha(){
   <button class="btn" style="margin-top:10px" onclick="salvar()">SALVAR TREINO ${p.l}${fD===hj()?'':' — '+fd(fD)}</button></div>`;
  $('#fBody').innerHTML=h;
  const fdi=$('#fData');fdi.onchange=()=>{fD=fdi.value&&fdi.value<=hj()?fdi.value:hj();ficha()};
- $('#fBody').querySelectorAll('input[data-e]').forEach(i=>{const k=i.dataset.e+'|'+i.dataset.i+'|'+i.dataset.f;
+ $('#fBody').querySelectorAll('input[data-e]').forEach(i=>{const k=fa+'|'+i.dataset.e+'|'+i.dataset.i+'|'+i.dataset.f;
   if(rc[k]!==undefined)i.value=rc[k];i.oninput=()=>rc[k]=i.value})}
+
+function agilidade(){const w=sem(hj()),c=w>=3&&w<=5;
+ $('#fBody').innerHTML=`<div class="cover C"><div class="ph"></div><div class="sc"></div><div class="tag">S</div>
+  <div class="in"><h2>Agilidade</h2><p>Sábado · semana ${w} de 6 · cerca de ${c?20:10} min</p><p class="r">No campo, já aquecida, antes do futebol das 16h30.</p></div></div>
+  <div class="card"><h3>Horários</h3><ul class="rules"><li><b>${c?'15h55':'16h05'}:</b> aquecimento no campo, 10 min.</li><li><b>${c?'16h05':'16h15'}:</b> agilidade.</li><li><b>16h30 às 19h30:</b> futebol.</li><li><b>Atrasou?</b> Corte a agilidade, nunca o aquecimento.</li></ul></div>
+  <div class="card">${AG.map(x=>`<div class="item"><div class="dz">${x.r[c?1:0]}</div><div class="tx"><b>${x.n}</b><span>${x.t}</span>
+   <button class="btn g sm" style="margin-top:7px" onclick="tmr('${x.d}')">DESCANSO ${x.d.toUpperCase()}</button></div></div>`).join('')}</div>
+  <div class="card"><h3>Tornozelo</h3><p class="lede">Se doer, inchar ou falsear, corte as frenagens e as mudanças de direção hoje e fale com o fisio.</p></div>`}
 
 async function salvar(){
  const p=P[fa],sets={};let ok=false,pr=false;
- p.ex.forEach(e=>{sets[e.id]=[];const nb=ser(e);let ant=0;
+ p.ex.filter(e=>ser(e)>0).forEach(e=>{sets[e.id]=[];const nb=ser(e);let ant=0;
   SES.forEach(s=>{if(s.sets[e.id])s.sets[e.id].forEach(x=>{if(x.reps>0)ant=Math.max(ant,e1(x.kg,x.reps))})});
-  for(let i=0;i<nb;i++){const kg=nm(rc[e.id+'|'+i+'|kg']||0),r=nm(rc[e.id+'|'+i+'|reps']||0);
+  for(let i=0;i<nb;i++){const kg=nm(rc[fa+'|'+e.id+'|'+i+'|kg']||0),r=nm(rc[fa+'|'+e.id+'|'+i+'|reps']||0);
    sets[e.id].push({kg,reps:r});if(r>0){ok=true;if(ant>0&&e1(kg,r)>ant)pr=true}}});
  if(!ok){tst('PREENCHA AO MENOS UMA SÉRIE');return}
  const d=fD;
- SES.push({id:Date.now(),treino:fa,data:d,sets,nota:($('#nota')||{}).value||''});
+ SES.push({id:Date.now(),prog:2,treino:fa,data:d,sets,nota:($('#nota')||{}).value||''});
  SES.sort((a,b)=>a.data.localeCompare(b.data));
  await store.set(K.s,JSON.stringify(SES));
  CHK[d]=CHK[d]||[];if(!CHK[d].includes('MUSC'))CHK[d].push('MUSC');
  await store.set(K.c,JSON.stringify(CHK));
- Object.keys(rc).forEach(k=>delete rc[k]);fD=hj();
+ Object.keys(rc).forEach(k=>{if(k.startsWith(fa+'|'))delete rc[k]});fD=hj();
  ficha();evo();hist();semana();checkins();
  tst(pr?'SIUUU! RECORDE PESSOAL':'TREINO '+p.l+' SALVO'+(d===hj()?'':' EM '+fd(d)),pr)}
 
@@ -884,7 +892,7 @@ function mob(){
   <div class="card">${m.it.map(i=>`<div class="item"><div class="dz">${i[0]}</div><div class="tx"><b>${i[1]}</b><span>${i[2]}</span>
    <a class="vlink" style="margin-top:7px;padding:7px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(i[1]+' alongamento mobilidade')}"><i class="pl"></i><span>VÍDEO</span></a></div></div>`).join('')}</div>
   <div class="card"><h3>Onde encaixar</h3><ul class="rules">
-   <li><b>Mínimo 2× por semana:</b> a dinâmica no domingo e a de flexibilidade depois do treino de sexta ou à noite.</li>
+   <li><b>Mínimo 2× por semana:</b> a dinâmica no domingo e a de flexibilidade na sexta ou depois da musculação.</li>
    <li><b>No muay thai não precisa.</b> O professor conduz aquecimento e alongamento — não duplique.</li>
    <li><b>Nunca alongue estático antes</b> de futebol ou musculação: reduz produção de força por algumas horas. Antes é dinâmico, depois é estático.</li>
    <li><b>Pontada aguda não é alongamento.</b> Pare, anote na ficha e veja se repete na semana seguinte.</li>
@@ -979,7 +987,7 @@ function hist(){
  if(!SES.length){$('#hist').innerHTML='<div class="empty">NENHUMA SESSÃO REGISTRADA</div>';return}
  $('#hist').innerHTML=SES.slice(-25).reverse().map(s=>{let t=0,n=0;
   for(const k in s.sets)s.sets[k].forEach(x=>{if(x.reps>0){n++;if(x.kg>0)t+=x.kg*x.reps}});
-  return `<div class="item"><div class="dz">${fd(s.data)}</div><div class="tx"><b>Treino ${s.treino} — ${P[s.treino]?P[s.treino].nome:''}</b>
+  return `<div class="item"><div class="dz">${fd(s.data)}</div><div class="tx"><b>Treino ${s.treino} — ${s.prog===2?(P[s.treino]||{}).nome||'':LEGT[s.treino]||''}</b>
    <span>${n} séries · ${t.toLocaleString('pt-BR')} kg${s.nota?' · '+esc(s.nota):''}</span></div>
    <button class="btn g sm" style="width:auto;padding:6px 9px;color:var(--fut)" onclick="del(${s.id})">✕</button></div>`}).join('')}
 async function del(id){SES=SES.filter(s=>s.id!==id);await store.set(K.s,JSON.stringify(SES));hist();evo();ficha();tst('SESSÃO REMOVIDA')}
@@ -1020,9 +1028,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.v
 $('#exSel').onchange=evo;
 
 /* ============ CONFIG ============ */
-document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=async()=>{
- CFG.modo=b.dataset.m;await store.set(K.g,JSON.stringify(CFG));semana();hoje();ficha();tst('MODO '+CFG.modo.toUpperCase()+' ATIVADO')});
-$('#start').onchange=async e=>{CFG.inicio=e.target.value;await store.set(K.g,JSON.stringify(CFG));hoje();tst('CICLO ATUALIZADO')};
+$('#start').onchange=async e=>{CFG.inicio=e.target.value;await store.set(K.g,JSON.stringify(CFG));hoje();ficha();tst('CICLO ATUALIZADO')};
 $('#bSave').onclick=async()=>{
  const m={data:$('#bD').value||hj(),peso:nm($('#bPe').value),cint:nm($('#bCi').value),quad:nm($('#bQu').value),coxa:nm($('#bCo').value),braco:nm($('#bBr').value)};
  if(!m.peso&&!m.cint&&!m.quad&&!m.coxa&&!m.braco){tst('PREENCHA AO MENOS UM CAMPO');return}
@@ -1033,7 +1039,7 @@ $('#exp').onclick=()=>{const b=new Blob([JSON.stringify({sessoes:SES,checkins:CH
 $('#impB').onclick=()=>$('#impF').click();
 $('#impF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=async()=>{try{const d=JSON.parse(r.result);
-  SES=d.sessoes||[];CHK=d.checkins||{};MED=d.medidas||[];FOT=d.fotos||[];CFG=Object.assign({inicio:null,modo:'3x'},d.config||{});
+  SES=d.sessoes||[];CHK=d.checkins||{};MED=d.medidas||[];FOT=d.fotos||[];CFG=Object.assign({inicio:null},d.config||{});migra();
   await store.set(K.s,JSON.stringify(SES));await store.set(K.c,JSON.stringify(CHK));
   await store.set(K.b,JSON.stringify(MED));await store.set(K.f,JSON.stringify(FOT));await store.set(K.g,JSON.stringify(CFG));
   boot();tst('BACKUP RESTAURADO')}catch(x){tst('ARQUIVO INVÁLIDO')}};r.readAsText(f)};
@@ -1049,8 +1055,8 @@ $('#bD').value=hj();
  try{CHK=JSON.parse(await store.get(K.c)||'{}')}catch(e){CHK={}}
  try{MED=JSON.parse(await store.get(K.b)||'[]')}catch(e){MED=[]}
  try{FOT=JSON.parse(await store.get(K.f)||'[]')}catch(e){FOT=[]}
- try{CFG=Object.assign({inicio:null,modo:'3x'},JSON.parse(await store.get(K.g)||'{}'))}catch(e){CFG={inicio:null,modo:'3x'}}
- if(!CFG.inicio){CFG.inicio=hj();await store.set(K.g,JSON.stringify(CFG))}
+ try{CFG=Object.assign({inicio:null},JSON.parse(await store.get(K.g)||'{}'))}catch(e){CFG={inicio:null}}
+ if(migra()){await store.set(K.g,JSON.stringify(CFG))}
  boot();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
