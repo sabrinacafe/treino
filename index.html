@@ -399,11 +399,12 @@ nav button.on{color:var(--musc)}
   <div class="card">
     <h3>Sua semana</h3>
     <ul class="rules" style="margin-top:12px">
-      <li><b>Segunda:</b> Treino A, cerca de 60 min.</li>
+      <li><b>Segunda:</b> treino livre.</li>
       <li><b>Terça e quinta:</b> muay thai das 18h às 20h e boxe das 20h às 21h.</li>
-      <li><b>Quarta:</b> Treino B, cerca de 60 min.</li>
+      <li><b>Quarta:</b> academia, Treino A, cerca de 60 min.</li>
+      <li><b>Sexta:</b> academia, Treino B, cerca de 60 min.</li>
       <li><b>Sábado:</b> agilidade antes do futebol, que vai das 16h30 às 19h30.</li>
-      <li><b>Sexta e domingo:</b> sem treino pesado.</li>
+      <li><b>Domingo:</b> sem treino pesado.</li>
     </ul>
   </div>
 
@@ -424,7 +425,7 @@ nav button.on{color:var(--musc)}
     <li><b>Força:</b> termine com 2 a 3 repetições de reserva (RIR 2–3), sem falha.</li>
     <li><b>Carga:</b> ao completar todas as repetições com essa reserva, aumente o mínimo possível no treino seguinte.</li>
     <li><b>Flexão:</b> com todas as séries inclinadas do dia em 10 e corpo reto, em 2 treinos seguidos, baixe o apoio um nível.</li>
-    <li><b>Teste no chão:</b> 1 flexão completa na quarta das semanas 2, 4 e 6, antes da flexão inclinada.</li>
+    <li><b>Teste no chão:</b> 1 flexão completa na sexta das semanas 2, 4 e 6, antes da flexão inclinada.</li>
     <li><b>Tornozelo:</b> se doer, inchar ou falsear, corte saltos, frenagens e mudanças de direção naquele dia e fale com o fisio.</li>
   </ul></div>
 </section>
@@ -588,7 +589,7 @@ function figura(l,p1,p2){const S=SH[l];let p='';
 
 /* ============ PROGRAMA ============ */
 const P={
-A:{l:'A',dia:'Segunda',nome:'Potência e força',res:'Saltos primeiro, com você inteira; depois terra e búlgaro. Termine com reserva: amanhã tem 3h de luta.',ex:[
+A:{l:'A',dia:'Quarta',nome:'Potência e força',res:'Saltos primeiro, com você inteira; depois terra e búlgaro. Termine com reserva: amanhã tem 3h de luta.',ex:[
  {id:'n1salto',n:'Salto na caixa baixa',k:'2',w:[2,2,3,3,3,1],min:4,max:4,rir:'rápido, sem perder velocidade',d:'1–2 min',lado:'',up:'MANTER',bw:1,v:'box jump caixa baixa técnica aterrissagem',
   p:['quad','gluteo'],sc:['pant','post'],
   x:['Caixa baixa e estável, pés na largura do quadril.','Salte com os braços ajudando e aterrisse macio, com o pé inteiro na caixa.','Estabilize 1 segundo antes de ficar em pé.','Desça um pé por vez, nunca saltando para trás.'],
@@ -630,7 +631,7 @@ A:{l:'A',dia:'Segunda',nome:'Potência e força',res:'Saltos primeiro, com você
   x:['Antebraços apoiados, ombros longe das orelhas.','Suba os joelhos enrolando o quadril para cima.','Segure meio segundo no topo e expire.','Desça devagar, sem balançar.'],
   e:['Usar embalo das pernas.','Subir só a coxa, sem enrolar o quadril.']}]},
 
-B:{l:'B',dia:'Quarta',nome:'Rotação e tronco',res:'Arremesso e soco rápidos, depois glúteo, empurrada, puxada e core.',ex:[
+B:{l:'B',dia:'Sexta',nome:'Rotação e tronco',res:'Arremesso e soco rápidos, depois glúteo, empurrada, puxada e core. Guarde perna: amanhã tem agilidade e futebol.',ex:[
  {id:'n2arrem',n:'Arremesso rotacional de medicine ball',k:'2',w:[2,2,3,3,3,1],min:4,max:4,rir:'rápido, sem perder velocidade',d:'1–2 min',lado:' por lado',up:'MANTER',bw:0,v:'arremesso rotacional medicine ball parede',
   p:['obliquo'],sc:['gluteo','abdomen','delt_a'],
   x:['De lado para uma parede própria para arremesso, joelhos soltos.','Carregue o quadril de trás e gire o pé junto.','A força sai do chão, passa pelo quadril e termina na mão.','Bola leve: ela precisa sair rápida.'],
@@ -756,7 +757,7 @@ function topo(){
 }
 
 /* ============ SEMANA ============ */
-function agenda(){return{1:['A','MUSC'],2:['MUAY + BOXE','MUAY'],3:['B','MUSC'],4:['MUAY + BOXE','MUAY'],5:['DESCANSO','OFF'],6:['FUTEBOL','FUT'],0:['DESCANSO','OFF']}}
+function agenda(){return{1:['LIVRE','MUSC'],2:['MUAY + BOXE','MUAY'],3:['A','MUSC'],4:['MUAY + BOXE','MUAY'],5:['B','MUSC'],6:['FUTEBOL','FUT'],0:['DESCANSO','OFF']}}
 const ROT=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'],ORD=[1,2,3,4,5,6,0];
 const CURTO={'MUAY + BOXE':'MUAY','FUTEBOL':'FUT','DESCANSO':'—'};
 function semana(){const a=agenda(),dh=new Date().getDay();
@@ -773,6 +774,10 @@ function hoje(){
  if(P[a[0]]){const p=P[a[0]];
   $('#dTitle').textContent=`TREINO ${p.l} — ${p.nome}`;$('#dSub').textContent=p.res;
   $('#dAct').innerHTML=`<button class="btn" onclick="abrir('${p.l}')">ABRIR FICHA ${p.l}</button>`;
+ }else if(a[0]==='LIVRE'){
+  $('#dTitle').textContent='TREINO LIVRE';
+  $('#dSub').textContent='Personal ou o que você preferir. Evite pernas pesadas: amanhã tem 3h de luta e na quarta tem o Treino A.';
+  $('#dAct').innerHTML='<button class="btn" onclick="marcar(\'MUSC\')">CHECK-IN MUSCULAÇÃO</button><button class="btn g" onclick="abrirM(\'M1\')">MOBILIDADE</button>';
  }else if(a[1]==='MUAY'){
   $('#dTitle').textContent='MUAY THAI + BOXE';
   $('#dSub').textContent='Muay thai das 18h às 20h e boxe das 20h às 21h. O aquecimento fica com o professor.';
@@ -892,7 +897,7 @@ function mob(){
   <div class="card">${m.it.map(i=>`<div class="item"><div class="dz">${i[0]}</div><div class="tx"><b>${i[1]}</b><span>${i[2]}</span>
    <a class="vlink" style="margin-top:7px;padding:7px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(i[1]+' alongamento mobilidade')}"><i class="pl"></i><span>VÍDEO</span></a></div></div>`).join('')}</div>
   <div class="card"><h3>Onde encaixar</h3><ul class="rules">
-   <li><b>Mínimo 2× por semana:</b> a dinâmica no domingo e a de flexibilidade na sexta ou depois da musculação.</li>
+   <li><b>Mínimo 2× por semana:</b> a dinâmica no domingo e a de flexibilidade depois da musculação.</li>
    <li><b>No muay thai não precisa.</b> O professor conduz aquecimento e alongamento — não duplique.</li>
    <li><b>Nunca alongue estático antes</b> de futebol ou musculação: reduz produção de força por algumas horas. Antes é dinâmico, depois é estático.</li>
    <li><b>Pontada aguda não é alongamento.</b> Pare, anote na ficha e veja se repete na semana seguinte.</li>
