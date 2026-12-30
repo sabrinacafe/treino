@@ -160,7 +160,7 @@ details.guia[open] summary::after{content:"FECHAR"}
  border-left:8px solid var(--muay);border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
 
 /* ---------- check-in ---------- */
-.ci{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ci{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
 .ci button{background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:11px 3px;
  font-family:var(--disp);font-size:10px;letter-spacing:.06em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:5px}
 .ci button i{width:9px;height:9px;border-radius:50%;background:currentColor;font-style:normal}
@@ -797,6 +797,8 @@ function hoje(){
  checkins()}
 
 const TIPOS=[['MUSC','MUSCULAÇÃO'],['MUAY','MUAY THAI'],['FUT','FUTEBOL'],['NAT','NATAÇÃO'],['MOB','MOBILIDADE']];
+/* Natação saiu da rotina: só aparece onde já existe registro antigo */
+const tipos=tem=>TIPOS.filter(t=>t[0]!=='NAT'||tem);
 const COR={MUSC:'var(--musc)',MUAY:'var(--muay)',FUT:'var(--fut)',NAT:'var(--nat)',MOB:'var(--mob)'};
 let ciD=hj();
 function ultimos(n){const a=[],b=new Date();b.setHours(12,0,0,0);
@@ -810,7 +812,7 @@ function checkins(){const di=$('#ciData');
  $('#ciDias').querySelectorAll('button').forEach(b=>b.onclick=()=>{ciD=b.dataset.d;checkins()});
  $('#ciTit').textContent=ciD===hj()?'Check-in de hoje':'Check-in de '+fd(ciD);
  const h=CHK[ciD]||[];
- $('#ciBox').innerHTML=TIPOS.map(t=>`<button data-k="${t[0]}" class="${h.includes(t[0])?'done':''}"><i></i>${t[1]}</button>`).join('');
+ $('#ciBox').innerHTML=tipos(h.includes('NAT')).map(t=>`<button data-k="${t[0]}" class="${h.includes(t[0])?'done':''}"><i></i>${t[1]}</button>`).join('');
  $('#ciBox').querySelectorAll('button').forEach(b=>b.onclick=()=>marcar(b.dataset.k))}
 async function marcar(k){const d=ciD;CHK[d]=CHK[d]||[];
  const i=CHK[d].indexOf(k);
@@ -939,7 +941,7 @@ function evo(){
   return w>0?`<b style="width:${w}%;background:${COR[t[0]]}" class="${FILTRO!=='ALL'&&FILTRO!==t[0]?'dim':''}" title="${t[1]}: ${cnt[t[0]]}"></b>`:''}).join(''):'';
  // filtros
  $('#filt').innerHTML=`<button data-k="ALL" class="${FILTRO==='ALL'?'on':''}">TUDO · ${tot}</button>`+
-  TIPOS.map(t=>`<button data-k="${t[0]}" class="${FILTRO===t[0]?'on':''}" style="${FILTRO===t[0]?'color:'+COR[t[0]]:''}"><i style="background:${COR[t[0]]}"></i>${t[1]} · ${cnt[t[0]]}</button>`).join('');
+  tipos(cnt.NAT>0).map(t=>`<button data-k="${t[0]}" class="${FILTRO===t[0]?'on':''}" style="${FILTRO===t[0]?'color:'+COR[t[0]]:''}"><i style="background:${COR[t[0]]}"></i>${t[1]} · ${cnt[t[0]]}</button>`).join('');
  $('#filt').querySelectorAll('button').forEach(b=>b.onclick=()=>{FILTRO=b.dataset.k;evo()});
  // heatmap
  const fim=new Date(hj());fim.setDate(fim.getDate()+(6-((fim.getDay()+6)%7)));
